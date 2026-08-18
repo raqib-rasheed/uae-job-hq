@@ -6,14 +6,22 @@ Built to run on **Netlify Free**, with page copy and live jobs in **Sanity**, an
 
 This repo ships a **demo profile** (Maya Krishnan) so you can publish it without leaking a real phone number, salary, or passport. Fork it, connect your own Sanity project, deploy.
 
-## What Phase 0 includes
+## What is live
 
-- Astro static HQ: Command, Matches, Pipeline, CVs, Hunt, Playbook
-- Sanity schemas + Studio (`npm run studio`) + `npm run seed`
-- Demo seed if Sanity env vars are missing
-- Netlify config (no server render, no functions yet)
+- Astro static HQ on Netlify Free
+- Sanity CMS for profile, jobs, playbooks, CV catalog
+- GitHub Actions hunter every 6 hours (UAE Greenhouse boards only)
+- ntfy.sh ping only for **new** exact matches (score ≥ 88)
+- HQ reads live jobs from the Sanity CDN — a hunt does not rebuild the site
 
-Phase 1 (next): Netlify scheduled hunter, exact-match phone alerts, CV Release PDFs.
+```bash
+npm run hunt        # scout now (needs .env)
+npm run alert:test  # ping your ntfy topic
+```
+
+GitHub Actions needs two secrets: `SANITY_API_TOKEN`, `NTFY_TOPIC`, and one variable: `PUBLIC_SANITY_PROJECT_ID`. Then **Actions → Hunt UAE jobs → Run workflow**.
+
+Exact match means: UAE location, frontend/React title, senior/staff, React **and** TypeScript in the title or JD, not agency/contract. Cap is 6 alerts per hunt so the first run cannot flood your phone.
 
 ## Quick start
 
@@ -40,7 +48,7 @@ Without those keys the site still builds from `src/data/demo.ts`.
 2. New site → import from Git → build `npm run build`, publish `dist`.
 3. Add env vars if you use Sanity.
 
-Do not enable SSR or On-Demand Builders. They spend the 300-credit Free cap. The hunter in Phase 1 is the only scheduled function.
+Do not enable SSR or On-Demand Builders. They spend the 300-credit Free cap. Hunting runs on GitHub Actions (free on this public repo), not Netlify functions.
 
 ## CV variants
 
@@ -62,4 +70,4 @@ For Cursor tailoring, copy `profile/profile.example.yaml` to `profile/profile.ya
 
 ## Operator scripts (legacy, still local)
 
-`python3 scripts/agent/hunt.py` still writes the old HTML HQ. Phase 1 replaces that clock with a Netlify scheduled function. Keep `profile/profile.yaml` off git.
+`python3 scripts/agent/hunt.py` still writes the old local HTML HQ. The live clock is `npm run hunt` / GitHub Actions. Keep `profile/profile.yaml` off git.

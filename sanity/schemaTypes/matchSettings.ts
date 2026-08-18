@@ -31,5 +31,7 @@ export const matchSettings = defineType({
       initialValue: ["React", "TypeScript"],
     }),
     defineField({ name: "forbidAgencyContract", type: "boolean", initialValue: true }),
+    defineField({ name: "lastHuntAt", type: "datetime", readOnly: true }),
+    defineField({ name: "lastHuntNote", type: "string", readOnly: true }),
   ],
 });

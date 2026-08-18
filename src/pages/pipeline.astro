@@ -10,9 +10,9 @@ const hq = await getHq();
   <DemoBanner source={hq.source} isDemo={hq.profile.isDemo} />
   <h1 class="page-title">Pipeline</h1>
   <p class="hint" style="margin-top:0;margin-bottom:16px">
-    Approve on Command or Matches to move a role into Applied. Interview and Offer are edited in Sanity (Phase 1 hunter will not auto-advance them).
+    Approve on Command or Matches to move a role into Applied. Interview and Offer stay in Sanity. The hunter will not auto-advance them.
   </p>
-  <div class="pipeline">
+  <div class="pipeline" id="live-pipeline">
     {PIPELINE_COLUMNS.map((col) => {
       const items = hq.jobs.filter((j) => {
         if (col.id === "applied") return j.status === "applied" || j.status === "approved";

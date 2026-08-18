@@ -33,6 +33,8 @@ export type MatchSettings = {
   titleExclude: string[];
   stackRequired: string[];
   forbidAgencyContract: boolean;
+  lastHuntAt?: string;
+  lastHuntNote?: string;
 };
 
 export type Job = {
@@ -50,6 +52,7 @@ export type Job = {
   cvNote: string;
   cvVariantSlug?: string;
   updatedAt: string;
+  alertedAt?: string;
 };
 
 export type CvVariant = {

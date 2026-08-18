@@ -15,6 +15,11 @@ type Job = {
   title: string;
   location: string;
   url: string;
+  source?: string;
+  match?: number;
+  exactMatch?: boolean;
+  reasons?: string[];
+  cvNote?: string;
   status: JobStatus;
 };
 
@@ -32,7 +37,11 @@ type Profile = {
   portfolio: string;
 };
 
-type State = { profile: Profile; jobs: Job[] };
+type State = {
+  profile: Profile;
+  jobs: Job[];
+  cms?: { projectId: string; dataset: string; apiVersion: string };
+};
 
 const LS = "uae-hq-v2";
 
@@ -71,6 +80,7 @@ function saveJob(id: string, patch: Partial<Job>) {
   raw.jobs = raw.jobs || {};
   raw.jobs[id] = { ...(raw.jobs[id] || {}), ...patch };
   localStorage.setItem(LS, JSON.stringify(raw));
+  paintLive(loadBase().jobs);
 }
 
 function jobs(): Job[] {
@@ -215,6 +225,163 @@ document.getElementById("filter")?.addEventListener("input", (e) => {
     (el as HTMLElement).style.display = el.textContent?.toLowerCase().includes(q) ? "" : "none";
   });
 });
+
+function esc(s: string) {
+  return String(s || "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
+  );
+}
+
+function matchClass(n: number) {
+  if (n >= 88) return "match";
+  if (n >= 70) return "match mid";
+  return "match low";
+}
+
+function jobCardHtml(job: Job, actions = true) {
+  const chips = [
+    job.exactMatch ? `<span class="chip exact">Exact match</span>` : "",
+    ...(job.reasons || []).map((r) => `<span class="chip">${esc(r)}</span>`),
+  ].join("");
+  const btns = actions
+    ? `<div class="row">
+        <button class="primary" type="button" data-act="approve" data-id="${esc(job.id)}">Approve · draft mail</button>
+        <button type="button" data-act="mail" data-id="${esc(job.id)}">Mail</button>
+        <button type="button" data-copy-url="${esc(job.url || "")}">Copy JD URL</button>
+        <button type="button" data-act="skip" data-id="${esc(job.id)}">Skip</button>
+        <button class="ghost" type="button" data-act="watch" data-id="${esc(job.id)}">Watch</button>
+      </div>`
+    : "";
+  return `<article class="job${job.exactMatch ? " exact" : ""}" data-job="${esc(job.id)}">
+    <header>
+      <div>
+        <strong>${esc(job.companyLabel)}</strong> · ${esc(job.title)}
+        <div class="meta">${esc(job.location || "")} · ${esc(job.source || "")} · ${esc(job.status)}</div>
+      </div>
+      <div class="${matchClass(job.match || 0)}">${job.match ?? "—"}%</div>
+    </header>
+    <div class="chips">${chips}</div>
+    ${job.cvNote ? `<p class="hint">${esc(job.cvNote)}</p>` : ""}
+    ${btns}
+  </article>`;
+}
+
+function setJobs(next: Job[]) {
+  const el = document.getElementById("hq-state");
+  if (!el) return;
+  const base = loadBase();
+  el.textContent = JSON.stringify({ profile: base.profile, jobs: next, cms: base.cms });
+}
+
+function paintLive(jobsList: Job[], lastHunt?: string) {
+  const over = overlay();
+  const merged = jobsList.map((j) => ({ ...j, ...over[j.id] }));
+  const queued = merged.filter((j) => j.status === "queued");
+  const exact = queued.filter((j) => j.exactMatch);
+  const applied = merged.filter((j) =>
+    ["approved", "applied", "interview", "offer"].includes(j.status),
+  );
+  const avg = merged.length
+    ? Math.round(merged.reduce((n, j) => n + (j.match || 0), 0) / merged.length)
+    : 0;
+
+  const exactEl = document.getElementById("live-exact");
+  if (exactEl) {
+    exactEl.innerHTML = exact.map((j) => jobCardHtml(j)).join("");
+    const wrap = document.getElementById("live-exact-wrap");
+    if (wrap) wrap.hidden = exact.length === 0;
+  }
+  const nextEl = document.getElementById("live-next");
+  if (nextEl) nextEl.innerHTML = queued.slice(0, 3).map((j) => jobCardHtml(j)).join("") ||
+    `<p class="hint">Queue empty. Open Hunt for saved board links.</p>`;
+  const qlist = document.getElementById("qlist");
+  if (qlist) {
+    const open = merged.filter((j) => j.status === "queued" || j.status === "watch");
+    qlist.innerHTML = open.map((j) => jobCardHtml(j)).join("") || `<p class="hint">No queued or watched roles.</p>`;
+  }
+  const kpiExact = document.getElementById("kpi-exact");
+  const kpiQueued = document.getElementById("kpi-queued");
+  const kpiAvg = document.getElementById("kpi-avg");
+  const kpiApplied = document.getElementById("kpi-applied");
+  if (kpiExact) kpiExact.textContent = String(exact.length);
+  if (kpiQueued) kpiQueued.textContent = String(queued.length);
+  if (kpiAvg) kpiAvg.textContent = `${avg}%`;
+  if (kpiApplied) kpiApplied.textContent = String(applied.length);
+
+  const bars = document.getElementById("live-bars");
+  if (bars) {
+    bars.innerHTML = [...merged]
+      .sort((a, b) => (b.match || 0) - (a.match || 0))
+      .slice(0, 10)
+      .map((j) => `<span title="${esc(j.title)} ${j.match}%" style="height:${j.match || 0}%"></span>`)
+      .join("");
+  }
+
+  const pipe = document.getElementById("live-pipeline");
+  if (pipe) {
+    const cols = [
+      ["queued", "Queued"],
+      ["watch", "Watch"],
+      ["applied", "Applied"],
+      ["interview", "Interview"],
+      ["offer", "Offer"],
+    ] as const;
+    pipe.innerHTML = cols
+      .map(([id, label]) => {
+        const items = merged.filter((j) =>
+          id === "applied" ? j.status === "applied" || j.status === "approved" : j.status === id,
+        );
+        return `<div class="col"><h3>${label} (${items.length})</h3>${items
+          .map(
+            (j) => `<div class="job${j.exactMatch ? " exact" : ""}"><strong>${esc(j.companyLabel)}</strong>
+            <div class="meta">${esc(j.title)}</div>
+            <span class="${matchClass(j.match || 0)}">${j.match ?? "—"}%</span></div>`,
+          )
+          .join("")}</div>`;
+      })
+      .join("");
+  }
+
+  if (lastHunt) {
+    const pulse = document.getElementById("last-hunt");
+    if (pulse) pulse.textContent = lastHunt.replace("T", " ").slice(0, 16) + " UTC";
+  }
+}
+
+async function refreshLiveJobs() {
+  const cmsEl = document.getElementById("hq-cms");
+  if (!cmsEl?.textContent) return;
+  let cms: { projectId: string; dataset: string; apiVersion: string };
+  try {
+    cms = JSON.parse(cmsEl.textContent);
+  } catch {
+    return;
+  }
+  if (!cms.projectId) return;
+  const query = encodeURIComponent(`{
+    "jobs": *[_type == "jobListing"] | order(match desc) {
+      "id": jobId, source, company, companyLabel, title, location, url, match, exactMatch, reasons, status, cvNote, updatedAt
+    },
+    "matchSettings": *[_type == "matchSettings"][0]{ lastHuntAt, lastHuntNote }
+  }`);
+  const url = `https://${cms.projectId}.apicdn.sanity.io/v${cms.apiVersion}/data/query/${cms.dataset}?query=${query}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const json = await res.json();
+    const jobsList = (json.result?.jobs || []) as Job[];
+    if (!jobsList.length) return;
+    setJobs(jobsList);
+    paintLive(jobsList, json.result?.matchSettings?.lastHuntAt);
+    const note = json.result?.matchSettings?.lastHuntNote;
+    const huntNote = document.getElementById("hunt-note");
+    if (huntNote && note) huntNote.textContent = note;
+  } catch {
+    /* keep build-time seed */
+  }
+}
+
+refreshLiveJobs();
 
 document.addEventListener("keydown", (e) => {
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;

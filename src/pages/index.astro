@@ -16,32 +16,35 @@ const bars = [...hq.jobs].sort((a, b) => b.match - a.match).slice(0, 10);
   <p class="hint" style="margin-top:0;margin-bottom:18px">
     UAE-only queue. Exact matches (88+) are the ones worth interrupting your day for.
   </p>
-  <div class="kpis">
-    <div class="card kpi"><b>{stats.exact}</b><span>Exact matches waiting</span></div>
-    <div class="card kpi"><b>{stats.queued}</b><span>Ready to approve</span></div>
-    <div class="card kpi"><b>{stats.avg}%</b><span>Avg match this hunt</span></div>
-    <div class="card kpi"><b>{stats.applied}</b><span>In pipeline</span></div>
+    <div class="kpis">
+    <div class="card kpi"><b id="kpi-exact">{stats.exact}</b><span>Exact matches waiting</span></div>
+    <div class="card kpi"><b id="kpi-queued">{stats.queued}</b><span>Ready to approve</span></div>
+    <div class="card kpi"><b id="kpi-avg">{stats.avg}%</b><span>Avg match this hunt</span></div>
+    <div class="card kpi"><b id="kpi-applied">{stats.applied}</b><span>In pipeline</span></div>
   </div>
+  <p class="hint" id="hunt-note" style="margin-top:-8px;margin-bottom:18px">{hq.matchSettings?.lastHuntNote || ""}</p>
   <div class="grid2">
     <div>
-      {exact.length > 0 && (
-        <div class="card" style="margin-bottom:12px">
-          <h2>Exact matches</h2>
-          <p class="hint">These would page you in Phase 1. Approve drafts mail only — it does not submit.</p>
+      <div class="card" id="live-exact-wrap" style="margin-bottom:12px" hidden={exact.length === 0}>
+        <h2>Exact matches</h2>
+        <p class="hint">These ping ntfy. Approve drafts mail only — it does not submit.</p>
+        <div id="live-exact">
           {exact.map((j) => <JobCard job={j} />)}
         </div>
-      )}
+      </div>
       <div class="card">
         <h2>Next decisions</h2>
         <p class="hint">Keyboard: <kbd>a</kbd> approve · <kbd>s</kbd> skip · <kbd>m</kbd> mail</p>
-        {next.map((j) => <JobCard job={j} />)}
-        {next.length === 0 && <p class="hint">Queue empty. Open Hunt for saved board links.</p>}
+        <div id="live-next">
+          {next.map((j) => <JobCard job={j} />)}
+          {next.length === 0 && <p class="hint">Queue empty. Open Hunt for saved board links.</p>}
+        </div>
       </div>
     </div>
     <div>
       <div class="card">
         <h2>Match mix</h2>
-        <div class="bars">
+        <div class="bars" id="live-bars">
           {bars.map((j) => <span title={`${j.title} ${j.match}%`} style={`height:${j.match}%`} />)}
         </div>
         <p class="hint">Height = match %. Sand border on a card means exact match.</p>

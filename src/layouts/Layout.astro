@@ -13,6 +13,14 @@ interface Props {
 }
 
 const { title, hq } = Astro.props;
+const cms = import.meta.env.PUBLIC_SANITY_PROJECT_ID
+  ? {
+      projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
+      dataset: import.meta.env.PUBLIC_SANITY_DATASET || "production",
+      apiVersion: import.meta.env.PUBLIC_SANITY_API_VERSION || "2026-08-18",
+    }
+  : null;
+const lastHunt = hq.matchSettings?.lastHuntAt || hq.generatedAt;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -32,7 +40,7 @@ const { title, hq } = Astro.props;
       <div class="main">
         <header class="top">
           <div>
-            <div class="pulse"><i></i> {hq.source === "sanity" ? "CMS live" : "Demo seed"} · last hunt {hq.generatedAt}</div>
+            <div class="pulse"><i></i> {hq.source === "sanity" ? "CMS live" : "Demo seed"} · last hunt <span id="last-hunt">{lastHunt}</span></div>
             <div class="hint">
               {hq.profile.fullName} · {hq.profile.title} · {hq.profile.target} · ask {hq.profile.askAed} AED
             </div>
@@ -76,6 +84,7 @@ const { title, hq } = Astro.props;
     </aside>
     <a id="mailto-launch" hidden></a>
     <script id="hq-state" type="application/json" set:html={JSON.stringify({ profile: hq.profile, jobs: hq.jobs })}></script>
+    {cms && <script id="hq-cms" type="application/json" set:html={JSON.stringify(cms)}></script>}
     <script>
       import "../scripts/hq.ts";
     </script>

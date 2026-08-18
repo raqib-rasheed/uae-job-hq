@@ -45,6 +45,11 @@ export const jobListing = defineType({
     defineField({ name: "cvNote", type: "text", rows: 2 }),
     defineField({ name: "cvVariantSlug", type: "string" }),
     defineField({ name: "updatedAt", type: "datetime" }),
+    defineField({
+      name: "alertedAt",
+      type: "datetime",
+      description: "Set when an exact-match ntfy ping was sent. Hunter will not re-alert.",
+    }),
   ],
   preview: {
     select: { title: "title", subtitle: "companyLabel", match: "match" },

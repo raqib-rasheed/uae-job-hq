@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "studio": "sanity dev",
     "seed": "node --experimental-strip-types --env-file=.env scripts/seed-sanity.ts",
+    "hunt": "node --experimental-strip-types scripts/hunt.ts",
     "alert:test": "node --experimental-strip-types --env-file=.env scripts/alert-ntfy.ts"
   },
   "dependencies": {
