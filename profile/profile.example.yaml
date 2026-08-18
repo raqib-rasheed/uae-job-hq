@@ -1,0 +1,26 @@
+# Copy to profile.yaml on your machine. Do not put date of birth or passport here.
+# The published HQ uses Sanity / src/data/demo.ts — this file is for Cursor CV tailoring.
+
+full_name: Maya Krishnan
+cv_name: Maya Krishnan
+city: Bengaluru, India
+phone: "+91 0000000000"
+email: maya.krishnan.demo@example.com
+linkedin: https://www.linkedin.com
+github: https://github.com
+portfolio: https://example.com
+nationality: Indian
+current_title: Senior Frontend Engineer
+current_company: Example Labs
+years_experience: "5 years 6 months"
+notice_period: 60 days
+stack:
+  primary: [React, TypeScript, Next.js, Module Federation, Jest, Playwright]
+  secondary: [Node.js, GraphQL, REST]
+target:
+  mode: either
+  min_salary_aed_month: 18000
+  recommended_ask_aed_month: 18000
+  emirates: [Dubai, "Abu Dhabi"]
+  visa: employer_sponsored
+  agencies_contract_freelance: false

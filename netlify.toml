@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  ASTRO_TELEMETRY_DISABLED = "1"
+
+[build.processing]
+  skip_processing = false
+
+# Astro emits real routes. Do not SPA-fallback — that would hide 404s
+# and would not need Netlify functions.

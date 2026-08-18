@@ -1,0 +1,36 @@
+---
+import type { Job } from "../lib/types";
+
+interface Props {
+  job: Job;
+  actions?: boolean;
+}
+
+const { job, actions = true } = Astro.props;
+const matchClass = job.match >= 88 ? "match" : job.match >= 70 ? "match mid" : "match low";
+---
+<article class:list={["job", job.exactMatch && "exact"]} data-job={job.id}>
+  <header>
+    <div>
+      <strong>{job.companyLabel}</strong> · {job.title}
+      <div class="meta">
+        {job.location} · {job.source} · {job.status}
+      </div>
+    </div>
+    <div class={matchClass}>{job.match}%</div>
+  </header>
+  <div class="chips">
+    {job.exactMatch && <span class="chip exact">Exact match</span>}
+    {job.reasons.map((r) => <span class="chip">{r}</span>)}
+  </div>
+  {job.cvNote && <p class="hint">{job.cvNote}</p>}
+  {actions && (
+    <div class="row">
+      <button class="primary" type="button" data-act="approve" data-id={job.id}>Approve · draft mail</button>
+      <button type="button" data-act="mail" data-id={job.id}>Mail</button>
+      <button type="button" data-copy-url={job.url}>Copy JD URL</button>
+      <button type="button" data-act="skip" data-id={job.id}>Skip</button>
+      <button class="ghost" type="button" data-act="watch" data-id={job.id}>Watch</button>
+    </div>
+  )}
+</article>

@@ -1,0 +1,83 @@
+---
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-serif/600.css";
+import AppShell from "../components/AppShell.astro";
+import "../styles/global.css";
+import type { HqData } from "../lib/types";
+
+interface Props {
+  title: string;
+  hq: HqData;
+}
+
+const { title, hq } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="UAE-only job hunt HQ for frontend engineers. Approve-to-open, Sanity CMS, CV variants on GitHub."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} · UAE Job HQ</title>
+  </head>
+  <body>
+    <div class="app">
+      <AppShell />
+      <div class="main">
+        <header class="top">
+          <div>
+            <div class="pulse"><i></i> {hq.source === "sanity" ? "CMS live" : "Demo seed"} · last hunt {hq.generatedAt}</div>
+            <div class="hint">
+              {hq.profile.fullName} · {hq.profile.title} · {hq.profile.target} · ask {hq.profile.askAed} AED
+            </div>
+          </div>
+          <div class="row">
+            <a class="btn" href="/hunt">Saved searches</a>
+            <button class="primary" type="button" id="btn-approve-next">Approve top match</button>
+          </div>
+        </header>
+        <main class="view">
+          <slot />
+        </main>
+      </div>
+    </div>
+    <aside id="composer" class="composer" hidden>
+      <div class="composer-panel">
+        <header>
+          <h2>Recruiter mail</h2>
+          <button type="button" class="ghost" id="composer-close">Close</button>
+        </header>
+        <label>Job link (copy, then paste into Chrome)
+          <input id="mail-job-url" type="url" />
+        </label>
+        <label>To
+          <input id="mail-to" type="email" autocomplete="off" />
+        </label>
+        <label>Subject
+          <input id="mail-subject" type="text" />
+        </label>
+        <label>Body
+          <textarea id="mail-body" rows="14"></textarea>
+        </label>
+        <p class="hint" id="composer-status">Confirm the To address on the JD. HQ does not send mail by itself.</p>
+        <div class="row">
+          <button type="button" class="primary" id="send-gmail">Open Gmail</button>
+          <button type="button" class="ok" id="send-mailto">Open Mail app</button>
+          <button type="button" id="copy-mail">Copy To + subject + body</button>
+          <button type="button" id="copy-job-url">Copy JD URL</button>
+        </div>
+      </div>
+    </aside>
+    <a id="mailto-launch" hidden></a>
+    <script id="hq-state" type="application/json" set:html={JSON.stringify({ profile: hq.profile, jobs: hq.jobs })}></script>
+    <script>
+      import "../scripts/hq.ts";
+    </script>
+  </body>
+</html>

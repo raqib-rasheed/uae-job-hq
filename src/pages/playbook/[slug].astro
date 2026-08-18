@@ -1,0 +1,46 @@
+---
+import DemoBanner from "../../components/DemoBanner.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getHq } from "../../lib/cms";
+
+export async function getStaticPaths() {
+  const hq = await getHq();
+  return hq.playbooks.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const hq = await getHq();
+const page = hq.playbooks.find((p) => p.slug === slug);
+if (!page) throw new Error(`Missing playbook ${slug}`);
+const doc = page;
+
+function toHtml(md: string) {
+  return md
+    .split(/\n\n+/)
+    .map((block) => {
+      const t = block.trim();
+      if (t.startsWith("**") && t.endsWith("**") === false) {
+        /* keep simple */
+      }
+      const html = t
+        .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+        .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/^- (.*)$/gm, "<li>$1</li>");
+      if (html.includes("<li>")) return `<ul>${html}</ul>`;
+      if (html.startsWith("<h")) return html;
+      return `<p>${html.replace(/\n/g, "<br/>")}</p>`;
+    })
+    .join("");
+}
+---
+<Layout title={doc.title} hq={hq}>
+  <DemoBanner source={hq.source} isDemo={hq.profile.isDemo} />
+  <p class="hint"><a href="/playbook">Playbook</a> / {doc.title}</p>
+  <article class="prose">
+    <h1 class="page-title">{doc.title}</h1>
+    <p class="hint">{doc.summary}</p>
+    <div set:html={toHtml(doc.body)} />
+  </article>
+</Layout>

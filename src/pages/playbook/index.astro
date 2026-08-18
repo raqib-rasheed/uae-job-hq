@@ -1,0 +1,23 @@
+---
+import DemoBanner from "../../components/DemoBanner.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getHq } from "../../lib/cms";
+
+const hq = await getHq();
+const pages = [...hq.playbooks].sort((a, b) => a.order - b.order);
+---
+<Layout title="Playbook" hq={hq}>
+  <DemoBanner source={hq.source} isDemo={hq.profile.isDemo} />
+  <h1 class="page-title">Playbook</h1>
+  <p class="hint" style="margin-top:0;margin-bottom:16px">
+    Seeded into Sanity so peers can edit copy without touching code. UAE frontend only.
+  </p>
+  <div class="cv-grid">
+    {pages.map((p) => (
+      <a class="card" href={`/playbook/${p.slug}`} style="color:inherit;text-decoration:none">
+        <h2>{p.title}</h2>
+        <p class="hint">{p.summary}</p>
+      </a>
+    ))}
+  </div>
+</Layout>

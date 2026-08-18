@@ -1,0 +1,18 @@
+---
+interface Props {
+  source: string;
+  isDemo: boolean;
+}
+const { source, isDemo } = Astro.props;
+const show = source !== "sanity" || isDemo;
+---
+{show && (
+<div class="banner">
+  <span>Demo profile</span>
+  <span class="hint">
+    Sample operator (Maya Krishnan) and UAE listings. Fork the repo, add your Sanity
+    project, and set <code>PUBLIC_DEMO=false</code> so peers never see your phone or salary.
+    Content source: {source}.
+  </span>
+</div>
+)}

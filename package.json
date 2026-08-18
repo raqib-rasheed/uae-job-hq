@@ -1,0 +1,30 @@
+{
+  "name": "uae-job-hq",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated UAE job-hunt HQ for frontend engineers. Static on Netlify, content from Sanity, CV variants on GitHub.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "studio": "sanity dev",
+    "seed": "node --experimental-strip-types scripts/seed-sanity.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.2.8",
+    "@fontsource/ibm-plex-serif": "^5.2.8",
+    "@sanity/client": "^7.12.0",
+    "astro": "^5.13.0"
+  },
+  "devDependencies": {
+    "@sanity/vision": "^4.10.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sanity": "^4.10.0",
+    "styled-components": "^6.1.19"
+  }
+}

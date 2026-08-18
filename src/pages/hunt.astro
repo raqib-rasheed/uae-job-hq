@@ -1,0 +1,42 @@
+---
+import DemoBanner from "../components/DemoBanner.astro";
+import Layout from "../layouts/Layout.astro";
+import { getHq } from "../lib/cms";
+
+const hq = await getHq();
+---
+<Layout title="Hunt" hq={hq}>
+  <DemoBanner source={hq.source} isDemo={hq.profile.isDemo} />
+  <h1 class="page-title">Hunt &amp; boards</h1>
+  <p class="hint" style="margin-top:0;margin-bottom:16px">
+    Auto rows are public APIs the Phase 1 hunter can scan. Manual rows you open yourself — Bayt and LinkedIn have no applicant API that is safe to automate.
+  </p>
+  <div class="card" style="margin-bottom:16px">
+    <h2>Target companies</h2>
+    <table>
+      <thead><tr><th>Company</th><th>Board</th><th>Notes</th></tr></thead>
+      <tbody>
+        {hq.companies.map((c) => (
+          <tr>
+            <td>{c.name}</td>
+            <td>{c.greenhouseBoard || "—"}</td>
+            <td>{c.notes}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <table>
+    <thead><tr><th>Search</th><th>Cadence</th><th>Kind</th><th></th></tr></thead>
+    <tbody>
+      {hq.searches.map((s) => (
+        <tr>
+          <td>{s.name}</td>
+          <td>{s.cadence}</td>
+          <td>{s.kind}</td>
+          <td><button type="button" data-copy-url={s.url}>Copy URL</button></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Layout>

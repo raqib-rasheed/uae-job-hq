@@ -1,0 +1,35 @@
+---
+import DemoBanner from "../components/DemoBanner.astro";
+import Layout from "../layouts/Layout.astro";
+import { getHq } from "../lib/cms";
+import { PIPELINE_COLUMNS } from "../lib/types";
+
+const hq = await getHq();
+---
+<Layout title="Pipeline" hq={hq}>
+  <DemoBanner source={hq.source} isDemo={hq.profile.isDemo} />
+  <h1 class="page-title">Pipeline</h1>
+  <p class="hint" style="margin-top:0;margin-bottom:16px">
+    Approve on Command or Matches to move a role into Applied. Interview and Offer are edited in Sanity (Phase 1 hunter will not auto-advance them).
+  </p>
+  <div class="pipeline">
+    {PIPELINE_COLUMNS.map((col) => {
+      const items = hq.jobs.filter((j) => {
+        if (col.id === "applied") return j.status === "applied" || j.status === "approved";
+        return j.status === col.id;
+      });
+      return (
+        <div class="col">
+          <h3>{col.label} ({items.length})</h3>
+          {items.map((j) => (
+            <div class:list={["job", j.exactMatch && "exact"]}>
+              <strong>{j.companyLabel}</strong>
+              <div class="meta">{j.title}</div>
+              <span class={j.match >= 88 ? "match" : j.match >= 70 ? "match mid" : "match low"}>{j.match}%</span>
+            </div>
+          ))}
+        </div>
+      );
+    })}
+  </div>
+</Layout>

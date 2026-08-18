@@ -1,0 +1,83 @@
+% UAE-format CV — Raqib Rasheed. Compile with pdfLaTeX on Overleaf.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.35cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\definecolor{ink}{HTML}{111111}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.05em,itemsep=2.5pt,topsep=2pt,parsep=0pt}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{8pt}%
+  {\normalsize\bfseries\MakeUppercase{#1}}\\[-0.2em]
+  \rule{\textwidth}{0.4pt}\vspace{5pt}%
+}
+\newcommand{\job}[3]{%
+  \vspace{4pt}%
+  \textbf{#1} \hfill {\small #2}\\
+  {\small\textit{#3}}\par\vspace{2pt}%
+}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Raqib Rasheed}\\[3pt]
+{\small Senior Frontend Engineer \textbullet{} React \textbullet{} TypeScript \textbullet{} Micro-frontends}\\[4pt]
+{\footnotesize
+Bengaluru, India \textbullet{} Indian \textbullet{} Visa: employer sponsorship required \textbullet{} Notice: 60 days\\[2pt]
++91 99611 23488 \textbullet{}
+\href{mailto:raqib.dev@gmail.com}{raqib.dev@gmail.com} \textbullet{}
+\href{https://raqibabdulrasheed.com}{raqibabdulrasheed.com} \textbullet{}
+\href{https://www.linkedin.com/in/raqib-abdul-rasheed/}{LinkedIn} \textbullet{}
+\href{https://github.com/raqib-rasheed}{GitHub}
+}
+\end{center}
+
+\cvsection{Professional summary}
+Senior frontend engineer with 5 years 4 months building large-scale React/TypeScript platforms in fintech and healthcare. At Deloitte (Edward Jones), lead architecture across a 22+ repository multitenant wealth-management platform serving \textbf{7M+} advised clients. Co-built an AI SDLC agent that cut feature-delivery time \textbf{30--40\%}. Targeting product, fintech, and digital teams in Dubai or Abu Dhabi (relocate or remote).
+
+\cvsection{Skills}
+\textbf{Frontend:} React, TypeScript, Next.js, JavaScript (ES6+), Module Federation, micro-frontends, Redux, React Query, Webpack, HTML5, CSS3, design systems, Storybook, Ant Design, WCAG \\
+\textbf{Quality:} Jest, React Testing Library, Playwright, TDD, SonarQube \\
+\textbf{Platform:} GraphQL, REST, Node.js, AWS (Lambda, EventBridge, DynamoDB), Jenkins, LaunchDarkly, Datadog \\
+\textbf{AI-assisted delivery:} GitHub Copilot, MCP, SDLC agents, prompt/context engineering \\
+\textbf{Languages:} English (fluent), Malayalam (native), Hindi \& Tamil (intermediate), Arabic (beginner)
+
+\cvsection{Experience}
+
+\job{Senior Frontend Engineer}{Oct 2024 -- Present}{Deloitte --- Edward Jones, Investment Management Center (IMC) \textbullet{} Bengaluru}
+\begin{itemize}
+  \item Built the IMC View page used by \textbf{7M+ advised clients} and integrated it as a micro-frontend into the legacy host (shared auth, cross-app state, LaunchDarkly / Unleash flags).
+  \item Led frontend architecture for a core IMC capability and cross-repo migrations across \textbf{12 frontend apps} plus a Module Federation host (multi-tenant wealth platform).
+  \item Designed a persistent knowledge layer (domain rules, dependency map, standards, 4 shared libraries) so AI agents generate consistent code across \textbf{22+} repositories.
+  \item Co-built an AI SDLC agent (GitHub Copilot plus agent and skill files) that turns Jira tickets and Figma node IDs into frontend implementations, cutting feature-delivery time \textbf{30--40\%}.
+  \item Introduced a pre-push SonarQube gate that cut production defect escapes by \textbf{90\%}; mentor a team of 6--10.
+\end{itemize}
+
+\job{Software Consultant}{Oct 2023 -- Oct 2024}{Techverito --- Medline \textbullet{} Pune}
+\begin{itemize}
+  \item Built a patients-per-day census system (React, TypeScript) that improved billing-evaluation accuracy by \textbf{70\%} and cut manual reporting by \textbf{20 hours/week}.
+  \item Designed a Storybook / React component library adopted by \textbf{10+} product teams, reducing new-feature UI build time by \textbf{20\%}.
+  \item Shipped healthcare features with TDD, pairing, and frequent stakeholder demos on billing and census workflows.
+\end{itemize}
+
+\job{Junior Frontend Developer}{Apr 2021 -- Oct 2023}{Turbolab Technologies --- Business-intelligence platform \textbullet{} Kochi}
+\begin{itemize}
+  \item Built a multi-account real-time notifications feed over activity streams (React, TypeScript, GraphQL, Apollo) on a Django REST backend.
+  \item Delivered a high-performance multi-account BI frontend (Ant Design, Apollo Client) with authenticated data views and responsive layouts.
+\end{itemize}
+
+\cvsection{Education}
+\textbf{Master of Computer Applications (MCA)}, SRM Institute of Science \& Technology, Chennai \hfill April 2026 \\
+\textbf{Bachelor of Business Administration (BBA)}, Calicut University, Kerala \hfill May 2020
+
+\cvsection{Additional}
+Open to relocate to UAE (Dubai / Abu Dhabi) or work remotely for a UAE employer. Video interviews in GST / IST. Passport valid until March 2029.
+
+\end{document}

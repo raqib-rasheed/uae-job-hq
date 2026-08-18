@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+
+const links = [
+  { href: "/", label: "Command", icon: "command" as const },
+  { href: "/matches", label: "Matches", icon: "list" as const },
+  { href: "/pipeline", label: "Pipeline", icon: "pipeline" as const },
+  { href: "/cvs", label: "CVs", icon: "file" as const },
+  { href: "/hunt", label: "Hunt", icon: "search" as const },
+  { href: "/playbook", label: "Playbook", icon: "book" as const },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<aside class="nav">
+  <p class="brand">UAE Job HQ</p>
+  <p class="brand-sub">Emirates · frontend</p>
+  {links.map((l) => (
+    <a href={l.href} class={path === l.href ? "active" : undefined}>
+      <Icon name={l.icon} size={16} />
+      {l.label}
+    </a>
+  ))}
+  <p class="nav-foot">Approve to open. You still click Apply.</p>
+</aside>

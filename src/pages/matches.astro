@@ -1,0 +1,19 @@
+---
+import DemoBanner from "../components/DemoBanner.astro";
+import JobCard from "../components/JobCard.astro";
+import Layout from "../layouts/Layout.astro";
+import { getHq } from "../lib/cms";
+
+const hq = await getHq();
+const queued = hq.jobs.filter((j) => j.status === "queued" || j.status === "watch");
+---
+<Layout title="Matches" hq={hq}>
+  <DemoBanner source={hq.source} isDemo={hq.profile.isDemo} />
+  <h1 class="page-title">Matches</h1>
+  <p class="hint" style="margin-top:0">UAE listings only. Filter locally — nothing is submitted from this page.</p>
+  <input class="search" id="filter" placeholder="Filter title or company" />
+  <div id="qlist">
+    {queued.map((j) => <JobCard job={j} />)}
+    {queued.length === 0 && <p class="hint">No queued or watched roles.</p>}
+  </div>
+</Layout>

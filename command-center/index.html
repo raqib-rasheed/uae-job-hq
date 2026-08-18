@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raqib · UAE Job HQ</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="nav">
+      <p class="brand">UAE JOB HQ</p>
+      <button data-view="overview" class="active">Command</button>
+      <button data-view="queue">Approve queue</button>
+      <button data-view="pipeline">Pipeline</button>
+      <button data-view="outreach">Recruiter mail</button>
+      <button data-view="hunt">Hunt &amp; boards</button>
+      <button data-view="platforms">Paid stack</button>
+      <button data-view="activity">Agent log</button>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <div>
+          <div class="pulse"><i></i> Agent idle · last hunt <span id="last-hunt">—</span></div>
+          <div class="hint" id="profile-line"></div>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-hunt">Re-run hunt instructions</button>
+          <button type="button" class="primary" id="btn-approve-next">Approve top match</button>
+        </div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+  <aside id="composer" class="composer" hidden>
+    <div class="composer-panel">
+      <header>
+        <h2>Recruiter mail</h2>
+        <button type="button" class="ghost" id="composer-close">Close</button>
+      </header>
+          <label>Job link (copy, then paste into Chrome)
+            <input id="mail-job-url" type="url" />
+          </label>
+          <label>To
+        <input id="mail-to" type="email" autocomplete="off" />
+      </label>
+      <label>Subject
+        <input id="mail-subject" type="text" />
+      </label>
+      <label>Body
+        <textarea id="mail-body" rows="16"></textarea>
+      </label>
+      <p class="hint" id="composer-status">Confirm the To address on the JD or LinkedIn if it looks generic.</p>
+      <div class="row">
+        <button type="button" class="primary" id="send-gmail">Send via Gmail</button>
+        <button type="button" class="ok" id="send-mailto">Send via Mail app</button>
+        <button type="button" id="copy-mail">Copy To + subject + body</button>
+        <button type="button" id="copy-job-url">Copy JD URL</button>
+      </div>
+    </div>
+  </aside>
+  <a id="mailto-launch" hidden></a>
+  <script src="./data/state.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

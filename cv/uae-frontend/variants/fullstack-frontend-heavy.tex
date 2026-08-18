@@ -1,0 +1,86 @@
+% UAE-format CV — frontend-heavy fullstack template. Do not treat as master.
+% Use for UAE "Full Stack" JDs that are React/TS first + Node/API ownership.
+% One page. Source: cv/uae-frontend/main.tex. Compile with pdfLaTeX on Overleaf.
+% Honest bar: Node.js / REST / GraphQL / API contracts. Django REST integration.
+% Do not add NestJS, FastAPI, Express, Postgres, Mongo, or SQL unless a later JD overlay is true.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\definecolor{ink}{HTML}{111111}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.05em,itemsep=1.4pt,topsep=1pt,parsep=0pt}
+
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{6pt}%
+  \penalty-200%
+  \noindent{\normalsize\bfseries\MakeUppercase{#1}}\par\nobreak\vspace{-0.25em}%
+  \noindent\rule{\textwidth}{0.4pt}\par\nobreak\vspace{3.5pt}%
+}
+\newcommand{\job}[3]{%
+  \vspace{2.5pt}%
+  \textbf{#1} \hfill {\small #2}\\[-0.2pt]
+  {\small\textit{#3}}\par\vspace{1.5pt}%
+}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Raqib Rasheed}\\[2pt]
+{\small Senior Frontend Engineer \textbullet{} React \textbullet{} TypeScript \textbullet{} Node.js / GraphQL}\\[3pt]
+{\footnotesize
+Bengaluru, India \textbullet{} Indian \textbullet{} Visa: employer sponsorship required \textbullet{} Notice: 60 days\\[1.5pt]
++91 99611 23488 \textbullet{}
+\href{mailto:raqib.dev@gmail.com}{raqib.dev@gmail.com} \textbullet{}
+\href{https://raqibabdulrasheed.com}{raqibabdulrasheed.com} \textbullet{}
+\href{https://www.linkedin.com/in/raqib-abdul-rasheed/}{LinkedIn} \textbullet{}
+\href{https://github.com/raqib-rasheed}{GitHub}
+}
+\end{center}
+
+\cvsection{Professional summary}
+Senior frontend engineer with 5 years 4 months shipping product features end to end --- React/TypeScript UIs plus Node.js, REST, and GraphQL. At Deloitte (Edward Jones), lead architecture across a 22+ repository wealth platform serving \textbf{7M+} advised clients (Module Federation, shared auth, API contracts, feature flags). Integrated Python / Django REST at Turbolab. Targeting frontend-heavy fullstack roles in Dubai or Abu Dhabi.
+
+\cvsection{Skills}
+\textbf{Frontend:} React, TypeScript, Next.js, JavaScript (ES6+), Module Federation, micro-frontends, Redux, React Query, Apollo Client, Webpack, HTML5, CSS3, Storybook, Ant Design, WCAG \\
+\textbf{APIs \& backend:} Node.js, REST, GraphQL, WireMock, Python / Django REST (integration) \\
+\textbf{Quality \& cloud:} Jest, React Testing Library, Playwright, TDD, SonarQube, AWS (Lambda, EventBridge, DynamoDB), Jenkins, LaunchDarkly, Datadog, Java, React Native \\
+\textbf{Languages:} English (fluent), Malayalam (native), Hindi \& Tamil (intermediate), Arabic (beginner)
+
+\cvsection{Experience}
+
+\job{Senior Frontend Engineer}{Oct 2024 -- Present}{Deloitte --- Edward Jones, Investment Management Center (IMC) \textbullet{} Bengaluru}
+\begin{itemize}
+  \item Built the IMC View page used by \textbf{7M+ advised clients} and shipped it as a React/TypeScript micro-frontend (Module Federation) --- shared authentication, cross-app state, and LaunchDarkly / Unleash flags.
+  \item Led architecture and cross-repo migrations across \textbf{12 frontend apps} plus a Module Federation host; coordinated API and auth integration with backend services.
+  \item Co-built an AI SDLC agent (GitHub Copilot plus a knowledge layer across \textbf{22+} repos) that turns Jira tickets and Figma node IDs into implementations, cutting feature-delivery time \textbf{30--40\%}.
+  \item Introduced a pre-push SonarQube gate that cut production defect escapes by \textbf{90\%}; mentor a team of 6--10.
+\end{itemize}
+
+\job{Software Consultant}{Oct 2023 -- Oct 2024}{Techverito --- Medline \textbullet{} Pune}
+\begin{itemize}
+  \item Built a patients-per-day census system (React, TypeScript) that improved billing-evaluation accuracy by \textbf{70\%} and cut manual reporting by \textbf{20 hours/week}.
+  \item Designed a Storybook / React component library adopted by \textbf{10+} product teams, reducing new-feature UI build time by \textbf{20\%}; shipped with TDD and stakeholder demos.
+\end{itemize}
+
+\job{Junior Frontend Developer}{Apr 2021 -- Oct 2023}{Turbolab Technologies --- Business-intelligence platform \textbullet{} Kochi}
+\begin{itemize}
+  \item Built a multi-account real-time notifications feed (React, TypeScript, GraphQL, Apollo) against a Python / Django REST backend.
+  \item Delivered a BI frontend (Ant Design, Apollo Client) and owned end-to-end surfaces --- UI, API contracts, state, and authenticated analytical views.
+\end{itemize}
+
+\cvsection{Education}
+\textbf{Master of Computer Applications (MCA)}, SRM Institute of Science \& Technology, Chennai \hfill April 2026 \\
+\textbf{Bachelor of Business Administration (BBA)}, Calicut University, Kerala \hfill May 2020
+
+\vspace{4pt}
+{\small Open to relocate to UAE (Dubai / Abu Dhabi) or work remotely for a UAE employer. Video interviews in GST / IST. Passport valid until March 2029.}
+
+\end{document}

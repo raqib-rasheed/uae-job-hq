@@ -1,0 +1,12 @@
+---
+description: UAE job search conventions for this repo
+alwaysApply: true
+---
+
+This repo is a Dubai/UAE job-search system for a full-time-employed frontend engineer in India.
+
+When tailoring CVs: UAE format, honest metrics, keyword overlay, 2 pages, update tracker JSON.
+
+When suggesting applications: quality over volume. No mass-apply. No paid agents.
+
+Do not invent profile facts. If `profile/profile.yaml` fields are empty, ask before writing a sendable CV.

@@ -1,0 +1,34 @@
+---
+import DemoBanner from "../components/DemoBanner.astro";
+import Layout from "../layouts/Layout.astro";
+import { getHq } from "../lib/cms";
+import { githubFileUrl } from "../lib/mail";
+
+const hq = await getHq();
+---
+<Layout title="CVs" hq={hq}>
+  <DemoBanner source={hq.source} isDemo={hq.profile.isDemo} />
+  <h1 class="page-title">CV variants</h1>
+  <p class="hint" style="margin-top:0;margin-bottom:16px">
+    TeX lives in GitHub so you can diff and reuse it. Compiled PDFs belong on a GitHub Release, not in the CMS. Sanity only stores the catalog.
+  </p>
+  <div class="cv-grid">
+    {hq.cvs.map((cv) => (
+      <article class="card">
+        <h2>{cv.title}</h2>
+        <p class="hint">{cv.useWhen}</p>
+        <div class="chips">
+          {cv.stack.map((s) => <span class="chip">{s}</span>)}
+        </div>
+        <p class="meta"><code>{cv.githubPath}</code></p>
+        <div class="row">
+          <button type="button" data-copy-path={cv.githubPath}>Copy path</button>
+          <a class="btn" href={githubFileUrl(cv.githubPath)} target="_blank" rel="noopener">Open on GitHub</a>
+          {cv.releaseUrl && (
+            <a class="btn primary" href={cv.releaseUrl} target="_blank" rel="noopener">Download PDF</a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>
