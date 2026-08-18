@@ -6,7 +6,6 @@ dist/
 .env.local
 .DS_Store
 *.pdf
-!tracker/**
 cv/exports/*
 !cv/exports/.gitkeep
 
@@ -24,3 +23,4 @@ command-center/data/pasted.json
 command-center/data/hunt.log
 command-center/data/hunt.err
 scripts/agent/com.raqib.uaehunt.plist
+tracker/applications.json
