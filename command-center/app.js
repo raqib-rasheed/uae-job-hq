@@ -51,10 +51,10 @@ function emailFor(state, job) {
   const existing = (state.emails || []).find((e) => e.jobId === job.id);
   if (existing && (existing.to || existing.body)) return existing;
   const domain = {
-    careem: "join@careem.com",
-    stripe: "jobs@stripe.com",
-    thoughtworks: "careers@thoughtworks.com",
-  }[job.company] || `careers@${job.company}.com`;
+    careem: "",
+    stripe: "",
+    thoughtworks: "",
+  }[job.company] || "";
   return {
     id: `mail-${job.id}`,
     jobId: job.id,

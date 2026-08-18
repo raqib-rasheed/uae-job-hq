@@ -1,7 +1,21 @@
 import type { Job, Profile } from "./types";
 
-export function draftMail(job: Job, profile: Profile) {
-  const to = guessTo(job);
+const SKIP_EMAIL = /example\.com|noreply|no-reply|donotreply|privacy@|legal@|support@|sentry\.|wixpress|\.(png|jpg|gif|webp)$/i;
+
+export function extractApplyEmail(text: string): string {
+  const found = [...(text || "").matchAll(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)]
+    .map((m) => m[0].toLowerCase())
+    .filter((email) => !SKIP_EMAIL.test(email));
+  const preferred = found.find((email) => /recruit|career|jobs|talent|people@|hr@/.test(email));
+  return preferred || found[0] || "";
+}
+
+export function applyEmailFor(job: Pick<Job, "applyEmail" | "company">, companyEmail?: string) {
+  return (job.applyEmail || companyEmail || "").trim();
+}
+
+export function draftMail(job: Job, profile: Profile, companyEmail?: string) {
+  const to = applyEmailFor(job, companyEmail);
   const subject = `Application: ${job.title} — ${profile.fullName}, ${profile.title}`;
   const body = `Hello ${job.companyLabel} recruiting team,
 
@@ -19,13 +33,6 @@ ${profile.email}
 ${profile.linkedin}
 ${profile.portfolio}`;
   return { to, subject, body: body.trim() };
-}
-
-function guessTo(job: Job) {
-  const known: Record<string, string> = {
-    careem: "join@careem.com",
-  };
-  return known[job.company] || `careers@${job.company || "company"}.com`;
 }
 
 export function githubFileUrl(path: string, repo = "https://github.com/raqib-rasheed/uae-job-hq") {

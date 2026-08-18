@@ -222,14 +222,16 @@ Score ≥ 88. Everything else stays in the quiet queue. Phase 1 wires the phone 
       priority: 100,
       greenhouseBoard: "careem",
       url: "https://boards.greenhouse.io/careem",
-      notes: "Dubai product company. Highest-signal Greenhouse board.",
+      careersEmail: "",
+      notes: "Dubai product company. Highest-signal Greenhouse board. Apply on Greenhouse — no public inbox.",
     },
     {
       name: "Thoughtworks",
       priority: 70,
       greenhouseBoard: "thoughtworks",
       url: "https://www.thoughtworks.com/careers",
-      notes: "Filter to UAE location only.",
+      careersEmail: "",
+      notes: "Filter to UAE location only. Apply on their board, do not guess careers@.",
     },
   ],
   searches: [

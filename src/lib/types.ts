@@ -45,6 +45,7 @@ export type Job = {
   title: string;
   location: string;
   url: string;
+  applyEmail?: string;
   match: number;
   exactMatch: boolean;
   reasons: string[];
@@ -78,6 +79,7 @@ export type TargetCompany = {
   priority: number;
   greenhouseBoard: string;
   url: string;
+  careersEmail: string;
   notes: string;
 };
 

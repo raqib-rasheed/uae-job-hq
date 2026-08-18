@@ -15,6 +15,7 @@ type Job = {
   title: string;
   location: string;
   url: string;
+  applyEmail?: string;
   source?: string;
   match?: number;
   exactMatch?: boolean;
@@ -93,8 +94,7 @@ function jobs(): Job[] {
 }
 
 function draftMail(job: Job, profile: Profile) {
-  const known: Record<string, string> = { careem: "join@careem.com" };
-  const to = known[job.company] || `careers@${job.company || "company"}.com`;
+  const to = (job.applyEmail || "").trim();
   const subject = `Application: ${job.title} — ${profile.fullName}, ${profile.title}`;
   const body = `Hello ${job.companyLabel} recruiting team,
 
@@ -140,7 +140,13 @@ function fillComposer(job: Job) {
   body.value = mail.body;
   if (url) url.value = job.url || "";
   composer.hidden = false;
-  to.focus();
+  const status = document.getElementById("composer-status");
+  if (status) {
+    status.textContent = mail.to
+      ? "Email taken from the job posting or a verified company record. Confirm before send."
+      : "No public recruiter inbox. Apply on the job page (Greenhouse / LinkedIn / GulfTalent). Copy the JD URL.";
+  }
+  (mail.to ? to : url ?? to).focus();
 }
 
 function closeComposer() {
@@ -211,19 +217,26 @@ document.getElementById("composer")?.addEventListener("click", (e) => {
 
 document.getElementById("send-gmail")?.addEventListener("click", () => {
   const mail = readComposer();
-  if (!mail.to) return;
   const url =
     "https://mail.google.com/mail/?view=cm&fs=1&tf=1" +
-    `&to=${encodeURIComponent(mail.to)}` +
+    (mail.to ? `&to=${encodeURIComponent(mail.to)}` : "") +
     `&su=${encodeURIComponent(mail.subject)}` +
     `&body=${encodeURIComponent(mail.body)}`;
-  copy(`To: ${mail.to}\nSubject: ${mail.subject}\n\n${mail.body}`).catch(() => {});
+  copy(`To: ${mail.to || "(apply on JD)"}\nSubject: ${mail.subject}\n\n${mail.body}`).catch(() => {});
   launch(url, true);
+  const status = document.getElementById("composer-status");
+  if (status && !mail.to) {
+    status.textContent = "Gmail opened without To. Apply on the JD URL — this company has no public inbox.";
+  }
 });
 
 document.getElementById("send-mailto")?.addEventListener("click", () => {
   const mail = readComposer();
-  if (!mail.to) return;
+  if (!mail.to) {
+    const status = document.getElementById("composer-status");
+    if (status) status.textContent = "No To address. Copy the JD URL and apply on the posting.";
+    return;
+  }
   launch(
     `mailto:${encodeURIComponent(mail.to)}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`,
   );
@@ -383,7 +396,7 @@ async function refreshLiveJobs() {
   if (!cms.projectId) return;
   const query = encodeURIComponent(`{
     "jobs": *[_type == "jobListing"] | order(match desc) {
-      "id": jobId, source, company, companyLabel, title, location, url, match, exactMatch, reasons, status, cvNote, updatedAt
+      "id": jobId, source, company, companyLabel, title, location, url, applyEmail, match, exactMatch, reasons, status, cvNote, updatedAt
     },
     "matchSettings": *[_type == "matchSettings"][0]{ lastHuntAt, lastHuntNote }
   }`);

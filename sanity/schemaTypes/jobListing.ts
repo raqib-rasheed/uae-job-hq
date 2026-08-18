@@ -19,6 +19,11 @@ export const jobListing = defineType({
     defineField({ name: "location", type: "string" }),
     defineField({ name: "url", type: "url" }),
     defineField({
+      name: "applyEmail",
+      type: "string",
+      description: "Public recruiter email from the JD, if any. Greenhouse roles usually have none.",
+    }),
+    defineField({
       name: "match",
       type: "number",
       validation: (r) => r.min(0).max(99),

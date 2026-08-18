@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@sanity/client";
 import { DEFAULT_BOARDS, isUaeLocation, scoreJob } from "../src/lib/match.ts";
+import { extractApplyEmail } from "../src/lib/mail.ts";
 import type { Job, JobStatus, MatchSettings } from "../src/lib/types.ts";
 
 if (existsSync(".env")) {
@@ -126,6 +127,7 @@ async function huntBoard(board: string, label: string, settings: MatchSettings):
         title,
         location,
         url: raw.absolute_url || "",
+        applyEmail: extractApplyEmail(`${detail?.content || ""} ${content}`),
         match: scored.match,
         exactMatch: scored.exactMatch,
         reasons: scored.reasons,
@@ -146,8 +148,8 @@ async function main() {
   const client = envClient();
   const settings =
     (await client.fetch<MatchSettings | null>(`*[_type == "matchSettings"][0]`)) || defaultSettings();
-  const companies = await client.fetch<Array<{ greenhouseBoard?: string; name?: string }>>(
-    `*[_type == "targetCompany" && defined(greenhouseBoard)]{ greenhouseBoard, name }`,
+  const companies = await client.fetch<Array<{ greenhouseBoard?: string; name?: string; careersEmail?: string }>>(
+    `*[_type == "targetCompany" && defined(greenhouseBoard)]{ greenhouseBoard, name, careersEmail }`,
   );
   const existingRows = await client.fetch<Existing[]>(
     `*[_type == "jobListing"]{ "jobId": jobId, status, alertedAt }`,
@@ -155,9 +157,11 @@ async function main() {
   const existing = new Map(existingRows.map((row) => [row.jobId, row]));
 
   const boards = new Map(DEFAULT_BOARDS.map((b) => [b.board, b.label]));
+  const companyEmail = new Map<string, string>();
   for (const c of companies || []) {
     const slug = (c.greenhouseBoard || "").trim().toLowerCase();
     if (slug) boards.set(slug, c.name || slug);
+    if (slug && c.careersEmail) companyEmail.set(slug, c.careersEmail.trim());
   }
 
   const found: Found[] = [];
@@ -187,6 +191,7 @@ async function main() {
       title: job.title,
       location: job.location,
       url: job.url,
+      applyEmail: job.applyEmail || companyEmail.get(job.company) || "",
       match: job.match,
       exactMatch: job.exactMatch,
       reasons: job.reasons,

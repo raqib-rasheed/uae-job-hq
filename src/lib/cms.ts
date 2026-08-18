@@ -26,7 +26,7 @@ function envClient(token?: string): SanityClient | null {
 
 const jobQuery = `{
   "id": jobId,
-  source, company, companyLabel, title, location, url, match, exactMatch,
+  source, company, companyLabel, title, location, url, applyEmail, match, exactMatch,
   reasons, status, cvNote, cvVariantSlug, updatedAt
 }`;
 
@@ -39,6 +39,7 @@ function asJob(raw: Record<string, unknown>): Job {
     title: String(raw.title || ""),
     location: String(raw.location || ""),
     url: String(raw.url || ""),
+    applyEmail: raw.applyEmail ? String(raw.applyEmail) : undefined,
     match: Number(raw.match || 0),
     exactMatch: Boolean(raw.exactMatch),
     reasons: Array.isArray(raw.reasons) ? raw.reasons.map(String) : [],
