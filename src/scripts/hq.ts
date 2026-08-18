@@ -48,7 +48,11 @@ const LS = "uae-hq-v2";
 function loadBase(): State {
   const el = document.getElementById("hq-state");
   if (!el?.textContent) return { profile: emptyProfile(), jobs: [] };
-  return JSON.parse(el.textContent) as State;
+  try {
+    return JSON.parse(el.textContent) as State;
+  } catch {
+    return { profile: emptyProfile(), jobs: [] };
+  }
 }
 
 function emptyProfile(): Profile {
@@ -111,16 +115,32 @@ ${profile.portfolio}`;
 }
 
 async function copy(text: string) {
-  await navigator.clipboard.writeText(text);
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const input = document.createElement("textarea");
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+  }
 }
 
 function fillComposer(job: Job) {
   const mail = draftMail(job, loadBase().profile);
-  (document.getElementById("mail-to") as HTMLInputElement).value = mail.to;
-  (document.getElementById("mail-subject") as HTMLInputElement).value = mail.subject;
-  (document.getElementById("mail-body") as HTMLTextAreaElement).value = mail.body;
-  (document.getElementById("mail-job-url") as HTMLInputElement).value = job.url || "";
-  document.getElementById("composer")!.hidden = false;
+  const to = document.getElementById("mail-to") as HTMLInputElement | null;
+  const subject = document.getElementById("mail-subject") as HTMLInputElement | null;
+  const body = document.getElementById("mail-body") as HTMLTextAreaElement | null;
+  const url = document.getElementById("mail-job-url") as HTMLInputElement | null;
+  const composer = document.getElementById("composer");
+  if (!to || !subject || !body || !composer) return;
+  to.value = mail.to;
+  subject.value = mail.subject;
+  body.value = mail.body;
+  if (url) url.value = job.url || "";
+  composer.hidden = false;
+  to.focus();
 }
 
 function closeComposer() {
@@ -152,25 +172,28 @@ function approve(job: Job) {
   fillComposer(job);
 }
 
-document.getElementById("view")?.addEventListener("click", (ev) => {
+document.addEventListener("click", (ev) => {
   const t = ev.target;
   if (!(t instanceof HTMLElement)) return;
-  const id = t.getAttribute("data-id");
-  const job = jobs().find((j) => j.id === id);
-  if (t.getAttribute("data-act") === "approve" && job) approve(job);
-  if (t.getAttribute("data-act") === "mail" && job) fillComposer(job);
-  if (t.getAttribute("data-act") === "skip" && job) saveJob(job.id, { status: "skipped" });
-  if (t.getAttribute("data-act") === "watch" && job) saveJob(job.id, { status: "watch" });
-  const url = t.getAttribute("data-copy-url");
+  const btn = t.closest<HTMLElement>("[data-act], [data-copy-url], [data-copy-path]");
+  if (!btn) return;
+  const id = btn.getAttribute("data-id") || btn.closest("[data-job]")?.getAttribute("data-job");
+  const job = id ? jobs().find((j) => j.id === id) : undefined;
+  const act = btn.getAttribute("data-act");
+  if (act === "approve" && job) approve(job);
+  if (act === "mail" && job) fillComposer(job);
+  if (act === "skip" && job) saveJob(job.id, { status: "skipped" });
+  if (act === "watch" && job) saveJob(job.id, { status: "watch" });
+  const url = btn.getAttribute("data-copy-url");
   if (url) {
     copy(url).then(() => {
-      t.textContent = "Copied JD URL";
+      btn.textContent = "Copied JD URL";
     });
   }
-  const path = t.getAttribute("data-copy-path");
+  const path = btn.getAttribute("data-copy-path");
   if (path) {
     copy(path).then(() => {
-      t.textContent = "Copied path";
+      btn.textContent = "Copied path";
     });
   }
 });
