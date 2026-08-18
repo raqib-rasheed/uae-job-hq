@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "studio": "sanity dev",
-    "seed": "node --experimental-strip-types scripts/seed-sanity.ts"
+    "seed": "node --experimental-strip-types --env-file=.env scripts/seed-sanity.ts",
+    "alert:test": "node --experimental-strip-types --env-file=.env scripts/alert-ntfy.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.2.8",
